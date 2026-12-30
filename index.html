@@ -15,8 +15,33 @@
     <style>
         /* 01. 共通配色・サイズ */
         :root {
+            /* ▼ サイト全体の背景・上下エリア */
             --bg: #ffffff;
             --pink-bg: #f5f5f5;
+            --yellow-bg: #ffffff;
+            --main-background-image: url("img/haikei2.png");
+
+            /* ▼ プロフィール */
+            --hero-bg: #ffffff;
+            --hero-text: #111111;
+            --hero-subtext: #666666;
+            --hero-icon-filter: none;
+            --outer-heading: #5f2c2c;
+            --outer-footer: #888888;
+            --outer-wave: #5f2c2c;
+
+            /* ▼ 星：none にすると非表示 */
+            --background-sparkles: block;
+            --sparkle-color: #cea100;
+            --sparkle-opacity: 0.55;
+            --sparkle-size-scale: 0.50;
+            --heart-color: #50d554;
+            --heart-size-scale: 0.5;
+            --cat-color: #cea100;
+            --cat-size-scale: 0.55;
+            --sparkle-fall-duration: 20s;
+            --arrow-star-size: 14px;
+
             --card: #ffffff;
             --text: #111111;
             --subtext: #666666;
@@ -25,7 +50,6 @@
             --green-accent: #66ca96;
             --accent-soft: #eeeeee;
             --accent-deep: #1e1e1e;
-            --yellow-bg: #ffffff;
             --shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
             --radius-xl: 24px;
             --radius-lg: 18px;
@@ -34,6 +58,8 @@
             /* ▼ PICK UP */
             --pickup-cream: #ffffff;
             --pickup-green: #36535c;
+            --pickup-hover: #f0ff6b;
+            /* ホバー時の背景色 */
 
             /* ▼ LINE COLLECTION */
             --line-block-bg: #cedfcc;
@@ -127,18 +153,33 @@
         }
 
         /* 03. エリア背景・プロフィール */
+        .white-area,
+        .pink-area,
+        .yellow-area {
+            position: relative;
+        }
+
+        /* 星は背景より前、リンクや本文より後ろに配置 */
+        .white-area>.wrap,
+        .pink-area>.wrap,
+        .yellow-area>.wrap,
+        .yellow-area>.center-image {
+            position: relative;
+            z-index: 2;
+        }
+
         .white-area {
-            background: #ffffff;
+            background: var(--hero-bg);
+            color: var(--hero-text);
             padding: 60px 0 38px;
         }
 
         .pink-area {
             background: var(--pink-bg);
             padding: 35px 0 24px;
-            background-image: url("img/haikei2.png");
+            background-image: var(--main-background-image);
             background-size: 90px auto;
             background-repeat: repeat;
-
         }
 
         .yellow-area {
@@ -162,14 +203,14 @@
         .subcopy {
             margin: 10px 0 0;
             font-size: 14px;
-            color: var(--text);
+            color: var(--hero-text);
             letter-spacing: 0.08em;
         }
 
         .intro {
             margin: 3px 0 0;
             font-size: 12px;
-            color: var(--subtext);
+            color: var(--hero-subtext);
         }
 
         .section {
@@ -180,7 +221,7 @@
             margin: 0 0 10px;
             padding: 0 2px;
             font-size: 12px;
-            color: var(--accent);
+            color: var(--outer-heading);
             letter-spacing: 0.14em;
             text-transform: uppercase;
         }
@@ -197,6 +238,7 @@
             height: 18px;
             object-fit: contain;
             opacity: 0.3;
+            filter: var(--hero-icon-filter);
             transition: all 0.2s ease;
         }
 
@@ -256,7 +298,7 @@
 
         #pickup-news a.latest-news-item:hover,
         #pickup-news a.latest-news-item:focus-visible {
-            background: rgba(255, 255, 255, 0.28);
+            background: var(--pickup-hover);
         }
 
         #pickup-news .latest-news-image {
@@ -304,9 +346,8 @@
             display: none;
         }
 
-        #pickup-news a.latest-news-item::after {
-            content: "↗";
-            flex: 0 0 auto;
+        /* PICK UPもNEWSと共通の矢印を使用 */
+        .latest-news-item .news-arrow {
             color: var(--pickup-green);
             font-size: 15px;
         }
@@ -647,6 +688,8 @@
         }
 
         .news-arrow {
+            display: grid;
+            place-items: center;
             flex: 0 0 auto;
             color: var(--news-heading);
             font-size: 16px;
@@ -789,7 +832,7 @@
             margin-top: 18px;
             text-align: center;
             font-size: 12px;
-            color: #888888;
+            color: var(--outer-footer);
         }
 
         /* SNS NEW ラベル */
@@ -936,7 +979,7 @@
             display: flex;
             justify-content: center;
             margin: 8% 0 7%;
-            stroke: var(--accent);
+            stroke: var(--outer-wave);
         }
 
         .wave-line svg {
@@ -1019,10 +1062,240 @@
                 height: 48px;
             }
         }
+
+        /* 04. 星の演出：背景の星と矢印の切り替え */
+        .background-sparkles {
+            display: var(--background-sparkles);
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .falling-sparkle {
+            position: absolute;
+            left: var(--x);
+            top: -30px;
+            width: calc(var(--size, 15px) * var(--sparkle-size-scale));
+            height: calc(var(--size, 15px) * var(--sparkle-size-scale));
+            background: var(--sparkle-color);
+            clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%,
+                    50% 100%, 36% 64%, 0% 50%, 36% 36%);
+            pointer-events: none;
+            opacity: 0;
+            animation: sparkleFall calc(var(--sparkle-fall-duration) * var(--speed, 1)) linear infinite;
+            animation-delay: var(--delay);
+        }
+
+        /* 32個のうち1個だけ、文字に依存しないハートの形 */
+        .falling-sparkle.falling-heart {
+            --sparkle-size-scale: var(--heart-size-scale);
+            background: var(--heart-color);
+            clip-path: polygon(50% 22%, 58% 12%, 68% 6%, 80% 6%, 90% 12%,
+                    97% 23%, 100% 36%, 97% 49%, 89% 60%, 76% 73%,
+                    50% 97%, 24% 73%, 11% 60%, 3% 49%, 0% 36%,
+                    3% 23%, 10% 12%, 20% 6%, 32% 6%, 42% 12%);
+        }
+
+        /* 隠れねっこ：丸い頬と小さな耳のシルエット */
+        .falling-sparkle.falling-cat {
+            --sparkle-size-scale: var(--cat-size-scale);
+            background: var(--cat-color);
+            clip-path: polygon(9% 45%, 12% 10%, 16% 6%, 24% 11%, 35% 27%,
+                    42% 25%, 50% 24%, 58% 25%, 65% 27%,
+                    76% 11%, 84% 6%, 88% 10%, 91% 45%,
+                    97% 57%, 98% 69%, 94% 80%, 85% 89%,
+                    69% 96%, 50% 98%, 31% 96%, 15% 89%,
+                    6% 80%, 2% 69%, 3% 57%);
+        }
+
+        @keyframes sparkleFall {
+            0% {
+                opacity: 0;
+                transform: translate3d(-50%, -12px, 0) scale(0.8) rotate(0deg);
+            }
+
+            12% {
+                opacity: calc(var(--sparkle-opacity) * 0.65);
+            }
+
+            28% {
+                opacity: var(--sparkle-opacity);
+            }
+
+            47% {
+                opacity: calc(var(--sparkle-opacity) * 0.55);
+            }
+
+            65% {
+                opacity: var(--sparkle-opacity);
+            }
+
+            85% {
+                opacity: calc(var(--sparkle-opacity) * 0.65);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate3d(calc(-50% + var(--drift)), calc(100vh + 60px), 0) scale(1.05) rotate(65deg);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .falling-sparkle {
+                left: var(--x-mobile, var(--x));
+                width: calc(var(--size) * var(--sparkle-size-scale) * 0.82);
+                height: calc(var(--size) * var(--sparkle-size-scale) * 0.82);
+            }
+        }
+
+        /* ホバー時は、矢印が同じ位置でCSS製の四芒星に変わる */
+        @supports (clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)) {
+
+            :is(.link-card, .cta) .arrow,
+            :is(.news-item, .latest-news-item) .news-arrow {
+                position: relative;
+                min-height: 24px;
+                min-width: 20px;
+            }
+
+            :is(.link-card, .cta) .arrow::after,
+            :is(.news-item, .latest-news-item) .news-arrow::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: var(--arrow-star-size);
+                height: var(--arrow-star-size);
+                background: currentColor;
+                clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%,
+                        50% 100%, 36% 64%, 0% 50%, 36% 36%);
+                pointer-events: none;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+                transition: opacity 0.12s ease, transform 0.15s ease;
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+
+                :is(.link-card, .cta):hover .arrow,
+                :is(.news-item, .latest-news-item):hover .news-arrow {
+                    font-size: 0;
+                }
+
+                :is(.link-card, .cta):hover .arrow::after,
+                :is(.news-item, .latest-news-item):hover .news-arrow::after {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(1);
+                }
+            }
+
+            :is(.link-card, .cta):focus-visible .arrow,
+            :is(.link-card, .cta):active .arrow,
+            :is(.news-item, .latest-news-item):focus-visible .news-arrow,
+            :is(.news-item, .latest-news-item):active .news-arrow {
+                font-size: 0;
+            }
+
+            :is(.link-card, .cta):focus-visible .arrow::after,
+            :is(.link-card, .cta):active .arrow::after,
+            :is(.news-item, .latest-news-item):focus-visible .news-arrow::after,
+            :is(.news-item, .latest-news-item):active .news-arrow::after {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* CSSの図形に非対応の古いブラウザでは背景の星を非表示。
+           リンクの矢印はそのまま。 */
+        @supports not (clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)) {
+            .background-sparkles {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .background-sparkles {
+                display: none;
+            }
+
+            :is(.link-card, .cta) .arrow::after,
+            :is(.news-item, .latest-news-item) .news-arrow::after {
+                transition: none;
+            }
+        }
     </style>
 </head>
 
 <body>
+
+    <div class="background-sparkles" aria-hidden="true">
+        <span class="falling-sparkle"
+            style="--x: 2%; --x-mobile: 2%; --size: 15px; --delay: -0.35s; --speed: 0.84; --drift: 2px;"></span>
+        <span class="falling-sparkle falling-cat"
+            style="--x: 5%; --x-mobile: 3%; --size: 18px; --delay: -7.72s; --speed: 1.0; --drift: -3px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 9%; --x-mobile: 2%; --size: 11px; --delay: -15.09s; --speed: 1.17; --drift: 5px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 13%; --x-mobile: 4%; --size: 14px; --delay: -2.46s; --speed: 1.3; --drift: -5px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 18%; --x-mobile: 3%; --size: 21px; --delay: -9.83s; --speed: 0.84; --drift: 0px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 23%; --x-mobile: 2%; --size: 12px; --delay: -17.2s; --speed: 1.0; --drift: 2px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 27%; --x-mobile: 4%; --size: 16px; --delay: -4.57s; --speed: 1.17; --drift: -3px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 32%; --x-mobile: 2%; --size: 11px; --delay: -11.94s; --speed: 1.3; --drift: 5px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 37%; --x-mobile: 3%; --size: 14px; --delay: -19.31s; --speed: 0.84; --drift: -5px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 42%; --x-mobile: 4%; --size: 12px; --delay: -6.68s; --speed: 1.0; --drift: 0px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 46%; --x-mobile: 3%; --size: 18px; --delay: -14.05s; --speed: 1.17; --drift: 2px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 49%; --x-mobile: 50%; --size: 14px; --delay: -1.42s; --speed: 1.3; --drift: -3px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 54%; --x-mobile: 96%; --size: 13px; --delay: -8.79s; --speed: 0.84; --drift: 5px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 59%; --x-mobile: 97%; --size: 18px; --delay: -16.16s; --speed: 1.0; --drift: -5px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 64%; --x-mobile: 96%; --size: 11px; --delay: -3.53s; --speed: 1.17; --drift: 0px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 68%; --x-mobile: 98%; --size: 15px; --delay: -10.9s; --speed: 1.3; --drift: 2px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 72%; --x-mobile: 97%; --size: 20px; --delay: -18.27s; --speed: 0.84; --drift: -3px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 77%; --x-mobile: 96%; --size: 12px; --delay: -5.64s; --speed: 1.0; --drift: 5px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 82%; --x-mobile: 98%; --size: 16px; --delay: -13.01s; --speed: 1.17; --drift: -5px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 87%; --x-mobile: 97%; --size: 13px; --delay: -0.38s; --speed: 1.3; --drift: 0px;"></span>
+        <span class="falling-sparkle falling-heart"
+            style="--x: 91%; --x-mobile: 96%; --size: 21px; --delay: -7.75s; --speed: 0.84; --drift: 2px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 95%; --x-mobile: 98%; --size: 12px; --delay: -15.12s; --speed: 1.0; --drift: -3px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 98%; --x-mobile: 97%; --size: 17px; --delay: -2.49s; --speed: 1.17; --drift: 5px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 10%; --x-mobile: 2%; --size: 15px; --delay: -9.86s; --speed: 1.3; --drift: -5px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 18%; --x-mobile: 4%; --size: 12px; --delay: -17.23s; --speed: 0.84; --drift: 0px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 82%; --x-mobile: 98%; --size: 15px; --delay: -4.6s; --speed: 1.0; --drift: 2px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 92%; --x-mobile: 96%; --size: 11px; --delay: -11.97s; --speed: 1.17; --drift: -3px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 30%; --x-mobile: 20%; --size: 15px; --delay: -19.34s; --speed: 1.3; --drift: 5px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 45%; --x-mobile: 35%; --size: 12px; --delay: -6.71s; --speed: 0.84; --drift: -5px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 62%; --x-mobile: 65%; --size: 17px; --delay: -14.08s; --speed: 1.0; --drift: 0px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 70%; --x-mobile: 75%; --size: 12px; --delay: -1.45s; --speed: 1.17; --drift: 2px;"></span>
+        <span class="falling-sparkle"
+            style="--x: 55%; --x-mobile: 57%; --size: 19px; --delay: -8.82s; --speed: 1.3; --drift: -3px;"></span>
+    </div>
 
     <div class="white-area">
         <main class="wrap">
@@ -1500,6 +1773,7 @@
                     target="_blank"
                     rel="noopener noreferrer">
                     ${pickupContent}
+                    <span class="news-arrow" aria-hidden="true">↗</span>
                 </a>
             `;
                         }
