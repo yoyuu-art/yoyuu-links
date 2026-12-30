@@ -13,6 +13,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="img/yoyuu_logo_icon.jpg">
 
     <style>
+        /* 01. 共通配色・サイズ */
         :root {
             --bg: #ffffff;
             --pink-bg: #f5f5f5;
@@ -24,14 +25,70 @@
             --green-accent: #66ca96;
             --accent-soft: #eeeeee;
             --accent-deep: #1e1e1e;
-            /* --yellow-bg: #f4fde4; */
+            --yellow-bg: #ffffff;
             --shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
             --radius-xl: 24px;
             --radius-lg: 18px;
             --radius-md: 14px;
             --max: 760px;
+            /* ▼ PICK UP */
+            --pickup-cream: #ffffff;
+            --pickup-green: #36535c;
+
+            /* ▼ LINE COLLECTION */
+            --line-block-bg: #cedfcc;
+            --line-heading: #457547;
+            --line-button-bg: #84a3b7;
+            --line-button-text: #ffffff;
+            --line-button-desc: #e5c8d5;
+            --line-button-border: #84a3b7;
+            --line-button-hover: #d0b8c0;
+
+            /* ▼ ONLINE SHOP */
+            --shop-block-bg: #e8d9e0;
+            --shop-heading: #754a45;
+            --shop-button-bg: #6d4d49;
+            --shop-button-text: #ffffff;
+            --shop-button-desc: #e5c8d5;
+            --shop-button-border: #754a45;
+            --shop-button-hover: #9091b2;
+
+            /* ▼ OTHERS */
+            --other-block-bg: #a5c6d5;
+            --other-heading: #304c5a;
+            --other-button-bg: #f7f5ef;
+            --other-button-text: #304c5a;
+            --other-button-desc: #48606b;
+            --other-button-border: #f7f5ef;
+            --other-button-hover: #bcd1d0;
+
+            /* ▼ ボタン共通（角丸・間隔） */
+            --block-radius: 12px;
+            --button-radius: 9px;
+            --button-gap: 8px;
+
+            /* ▼ 公式LINE相談ボタン */
+            --line-consult-bg: #9db398;
+            --line-consult-text: #ffffff;
+            --line-consult-border: #9db398;
+
+            /* ▼ NEWS */
+            --news-bg: #f7f5ef;
+            --news-heading: #65263b;
+            --news-title-color: #333333;
+            --news-date-color: #666666;
+            --news-border: #ded8d0;
+            --news-hover-bg: #ffffff;
+            --news-scroll-thumb: #b7a8a6;
+            --news-max-height: 350px;
+            /* PC・スマホ共通のスクロール窓の高さ */
+            --news-more-bg: transparent;
+            --news-more-text: #65263b;
+            --news-more-border: #65263b;
+            --news-more-hover: #e8d9e0;
         }
 
+        /* 02. 基本設定 */
         * {
             box-sizing: border-box;
         }
@@ -69,6 +126,7 @@
             margin: 0 auto;
         }
 
+        /* 03. エリア背景・プロフィール */
         .white-area {
             background: #ffffff;
             padding: 60px 0 38px;
@@ -127,114 +185,497 @@
             text-transform: uppercase;
         }
 
+        .sns-links {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .sns-links img {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            opacity: 0.3;
+            transition: all 0.2s ease;
+        }
+
+        .sns-links a:hover img {
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+
+        /* PICK UP — 画像を小さな横並びサムネイルに */
+        #pickup-news {
+            display: grid;
+            gap: 0;
+            overflow: hidden;
+            margin-bottom: 22px;
+            padding: 11px 13px 3px;
+            background: var(--pickup-cream);
+            color: var(--pickup-green);
+            border: 0;
+            border-radius: 10px;
+            box-shadow: none;
+        }
+
+        #pickup-news[hidden] {
+            display: none;
+        }
+
+        #pickup-news .latest-news-label {
+            display: block;
+            margin: 0;
+            padding: 0;
+            border-radius: 0;
+            background: none;
+            color: var(--pickup-green);
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: 0.14em;
+            line-height: 1.4;
+        }
+
+        #pickup-news .latest-news-item {
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+            padding: 10px 0;
+            color: var(--pickup-green);
+            position: relative;
+        }
+
+        #pickup-news .latest-news-item+.latest-news-item {
+            border-top: 1px solid rgba(54, 92, 80, 0.2);
+        }
+
+        #pickup-news a.latest-news-item:hover,
+        #pickup-news a.latest-news-item:focus-visible {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        #pickup-news .latest-news-image {
+            order: -1;
+            flex: 0 0 54px;
+            width: 54px;
+            height: 54px;
+            max-height: none;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        #pickup-news .latest-news-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        #pickup-news .latest-news-date {
+            margin: 0 0 2px;
+            color: var(--pickup-green);
+            font-size: 10px;
+            line-height: 1.3;
+        }
+
+        #pickup-news .latest-news-title {
+            margin: 0;
+            color: var(--pickup-green);
+            font-size: 13px;
+            font-weight: 650;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        #pickup-news .latest-news-text {
+            color: var(--pickup-green);
+            margin: 3px 0 0;
+            font-size: 11px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        /* リンク付きはタイトルだけでコンパクトに。
+           リンク先がないお知らせは本文も読めるように残す。 */
+        #pickup-news a.latest-news-item .latest-news-text {
+            display: none;
+        }
+
+        #pickup-news a.latest-news-item::after {
+            content: "↗";
+            flex: 0 0 auto;
+            color: var(--pickup-green);
+            font-size: 15px;
+        }
+
+        #pickup-news .latest-news-loading {
+            margin: 0 0 8px;
+            font-size: 11px;
+        }
+
+        /* MAIN LINKS — LINE / ONLINE SHOP / OTHERS */
+        .main-links {
+            display: grid;
+            gap: 16px;
+        }
+
+        .link-group-line {
+            --group-bg: var(--line-block-bg);
+            --group-heading: var(--line-heading);
+            --button-bg: var(--line-button-bg);
+            --button-text: var(--line-button-text);
+            --button-desc: var(--line-button-desc);
+            --button-border: var(--line-button-border);
+            --button-hover: var(--line-button-hover);
+        }
+
+        .link-group-shop {
+            --group-bg: var(--shop-block-bg);
+            --group-heading: var(--shop-heading);
+            --button-bg: var(--shop-button-bg);
+            --button-text: var(--shop-button-text);
+            --button-desc: var(--shop-button-desc);
+            --button-border: var(--shop-button-border);
+            --button-hover: var(--shop-button-hover);
+        }
+
+        .link-group-other {
+            --group-bg: var(--other-block-bg);
+            --group-heading: var(--other-heading);
+            --button-bg: var(--other-button-bg);
+            --button-text: var(--other-button-text);
+            --button-desc: var(--other-button-desc);
+            --button-border: var(--other-button-border);
+            --button-hover: var(--other-button-hover);
+        }
+
+        .link-group {
+            min-width: 0;
+            padding: 14px;
+            border-radius: var(--block-radius);
+            background: var(--group-bg);
+        }
+
+        .link-group-title {
+            margin: 0 0 10px;
+            color: var(--group-heading);
+            font-size: 12px;
+            letter-spacing: 0.13em;
+            font-weight: 750;
+            line-height: 1.4;
+        }
+
         .link-list {
             display: grid;
-            gap: 12px;
+            grid-template-columns: minmax(0, 1fr);
+            gap: var(--button-gap);
         }
 
         .link-card {
             display: grid;
-            grid-template-columns: 72px 1fr auto;
+            grid-template-columns: minmax(0, 1fr) auto;
             gap: 12px;
             align-items: center;
-            padding: 11px;
-            background: var(--card);
-            border: 1px solid #aaaaaa;
-            border-radius: 40px;
-            box-shadow: var(--shadow);
-            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+            min-height: 54px;
+            padding: 12px 15px;
+            border: 1px solid var(--button-border);
+            border-radius: var(--button-radius);
+            color: var(--button-text);
+            background: var(--button-bg);
+            transition: background 0.18s ease, transform 0.18s ease;
         }
 
-        .link-card2 {
-            border: 2px dotted #b0dda3;
-        }
-
-        .link-card:hover,
-        .link-card:focus-visible {
-            transform: translateY(-1px);
-            border-color: rgba(255, 122, 0, 0.55);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
-        }
-
-        .thumb {
-            width: 60px;
-            aspect-ratio: 1 / 1;
-            border-radius: 14px;
-            overflow: hidden;
-            background: #ffffff;
-            border: 1px solid #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .thumb img {
-            width: 80%;
-            height: auto;
-            object-fit: contain;
-        }
-
-        .content {
-            min-width: 0;
-        }
-
-        .label-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 4px;
-        }
-
-        .tag {
-            display: inline-flex;
-            align-items: center;
-            min-height: 22px;
-            padding: 0 8px;
-            border-radius: 999px;
-            background: var(--accent-soft);
-            color: var(--accent-deep);
-            font-size: 10px;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            white-space: nowrap;
+        /* アイコンの画像パスはHTMLに残しています */
+        .link-card .thumb,
+        .link-card .label-row {
             display: none;
         }
 
-        .title {
-            margin: 0;
-            font-size: 16px;
-            line-height: 1.4;
-            font-weight: 650;
-            color: var(--text);
+        .link-card .content {
+            min-width: 0;
         }
 
-        .desc {
+        .link-card .title {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.45;
+            font-weight: 650;
+            overflow-wrap: anywhere;
+        }
+
+        .link-card .title+.title {
+            margin-top: 1px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .link-card .desc {
             margin: 4px 0 0;
             font-size: 12px;
-            color: var(--subtext);
+            color: var(--button-desc);
             line-height: 1.55;
+            overflow-wrap: anywhere;
         }
 
-        .desc .en {
+        .link-card .desc .en {
             display: block;
-            margin-top: 2px;
-            color: #808080;
+            color: inherit;
+            font-size: inherit;
         }
 
-        .arrow {
-            width: 34px;
-            height: 34px;
-            border-radius: 999px;
+        .link-card .arrow {
             display: grid;
             place-items: center;
-            border: 0px solid rgba(65, 63, 63, 0.22);
-            color: #fff;
-            background: #dbdbdb;
-            font-size: 16px;
-            flex-shrink: 0;
+            width: 20px;
+            height: auto;
+            border: none;
+            border-radius: 0;
+            color: inherit;
+            background: transparent;
+            font-size: 18px;
         }
 
+        .link-card:hover {
+            background: var(--button-hover);
+        }
+
+        .link-card:focus-visible,
+        .theme-item:focus-visible {
+            outline: 2px solid var(--group-heading);
+            outline-offset: 3px;
+        }
+
+        .line-cta {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .line-cta a {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--line-consult-border);
+            background: var(--line-consult-bg);
+            font-size: 13px;
+            color: var(--line-consult-text);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .line-cta a:hover {
+            transform: translateY(-1px);
+            border-color: var(--line-consult-text);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+        }
+
+        /* PICK UP SERIES — 横スクロール */
+        .theme-pickup {
+            margin: 2px 0 0;
+            padding: 0 4px;
+            overflow: hidden;
+            /* display: none; */
+        }
+
+        .theme-pickup-head {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin: 0 2px 8px;
+        }
+
+        .theme-pickup-head p {
+            margin: 0;
+            font-size: 11px;
+            font-weight: 650;
+            color: var(--group-heading);
+        }
+
+        .theme-pickup-head span {
+            font-size: 10px;
+            color: var(--group-heading);
+            letter-spacing: 0.08em;
+            font-weight: 650;
+        }
+
+        .theme-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 0 2px 8px;
+            scroll-snap-type: x proximity;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .theme-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .theme-item {
+            flex: 0 0 70px;
+            min-width: 0;
+            scroll-snap-align: start;
+        }
+
+        .theme-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 14px;
+            background: #fff;
+            border: 1px solid var(--line);
+            transition: transform 0.18s ease;
+        }
+
+        .theme-item:hover img {
+            transform: translateY(-2px);
+        }
+
+        .theme-item p {
+            margin: 5px 1px 0;
+            font-size: 9px;
+            line-height: 1.35;
+            color: var(--group-heading);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+        }
+
+        /* NEWS — サムネイル横並び・窓内スクロール */
+        .news-window {
+            margin-top: 20px;
+            padding: 16px;
+            border: 1px solid var(--news-border);
+            border-radius: 12px;
+            background: var(--news-bg);
+        }
+
+        .news-window-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .news-window-head h2 {
+            margin: 0;
+            color: var(--news-heading);
+            font-size: 18px;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        .news-window-head a {
+            color: var(--news-heading);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .news-list {
+            display: grid;
+            gap: 0;
+            max-height: var(--news-max-height);
+            overflow-y: auto;
+            padding-right: 7px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--news-scroll-thumb) transparent;
+        }
+
+        .news-list::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .news-list::-webkit-scrollbar-thumb {
+            background: var(--news-scroll-thumb);
+            border-radius: 999px;
+        }
+
+        .news-list:focus-visible,
+        .news-item:focus-visible {
+            outline: 2px solid var(--news-heading);
+            outline-offset: -2px;
+        }
+
+        .news-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 62px;
+            padding: 12px 0;
+            border-top: 1px solid var(--news-border);
+            transition: background 0.18s ease;
+        }
+
+        .news-item:hover {
+            background: var(--news-hover-bg);
+        }
+
+        .news-image {
+            flex: 0 0 76px;
+            width: 76px;
+            height: 76px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        .news-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .news-date {
+            margin: 0 0 3px;
+            font-size: 11px;
+            color: var(--news-date-color);
+            letter-spacing: 0.04em;
+            line-height: 1.4;
+        }
+
+        .news-title {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            font-weight: 650;
+            color: var(--news-title-color);
+            overflow-wrap: anywhere;
+        }
+
+        .news-arrow {
+            flex: 0 0 auto;
+            color: var(--news-heading);
+            font-size: 16px;
+        }
+
+        .news-empty {
+            margin: 0;
+            color: var(--news-date-color);
+            font-size: 12px;
+        }
+
+        .news-more-btn {
+            display: block;
+            margin: 12px 0 0;
+            padding: 10px 14px;
+            border: 1px solid var(--news-more-border);
+            border-radius: 7px;
+            color: var(--news-more-text);
+            background: var(--news-more-bg);
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .news-more-btn:hover {
+            background: var(--news-more-hover);
+        }
+
+        /* SOCIAL / CONTACT */
         .mini-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -351,6 +792,34 @@
             color: #888888;
         }
 
+        /* SNS NEW ラベル */
+        .new-label {
+            display: inline-block;
+            margin-left: 5px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: var(--green-accent);
+            color: #ffffff;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            vertical-align: 1px;
+        }
+
+        .arrow {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            border: 0px solid rgba(65, 63, 63, 0.22);
+            color: #fff;
+            background: #dbdbdb;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        /* ページトップ・イラスト */
         #toTop {
             position: fixed;
             right: 16px;
@@ -358,8 +827,10 @@
             width: 58px;
             height: 58px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 0;
             padding: 0;
             border: 1px solid rgba(255, 122, 0, 0.32);
             border-radius: 999px;
@@ -391,7 +862,7 @@
         }
 
         #toTop img {
-            width: 70%;
+            width: 26px;
             height: 50%;
             object-fit: contain;
             pointer-events: none;
@@ -417,18 +888,6 @@
         .contact-title img {
             width: 20px;
             height: 20px;
-        }
-
-        #toTop {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0px;
-        }
-
-        #toTop img {
-            width: 26px;
         }
 
         .toTop-text {
@@ -473,311 +932,6 @@
             }
         }
 
-        .news-window {
-            margin-top: 16px;
-            padding: 16px;
-            border: 1px solid var(--line);
-            border-radius: 22px;
-            background: #fff;
-            box-shadow: var(--shadow);
-        }
-
-        .news-window-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        .news-window-head h2 {
-            margin: 0;
-            font-size: 18px;
-            line-height: 1.4;
-            font-weight: 650;
-        }
-
-        .news-window-head a {
-            font-size: 12px;
-            color: var(--subtext);
-            text-decoration: none;
-            white-space: nowrap;
-        }
-
-        .news-window-head a:hover {
-            opacity: 0.7;
-        }
-
-        .news-list {
-            display: grid;
-            gap: 0;
-
-            max-height: 430px;
-            overflow-y: auto;
-            padding-right: 8px;
-
-            overscroll-behavior: contain;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        /* スクロールバー */
-        .news-list::-webkit-scrollbar {
-            width: 5px;
-        }
-
-        .news-list::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .news-list::-webkit-scrollbar-thumb {
-            background: #d8d8d8;
-            border-radius: 999px;
-        }
-
-        /* スクロールバー */
-
-        .news-item {
-            display: block;
-            padding: 12px 0;
-            border-top: 1px solid #f1f1f1;
-            transition: opacity 0.18s ease;
-        }
-
-        .news-item:first-child {
-            padding-top: 0;
-            border-top: none;
-        }
-
-        .news-item:hover,
-        .news-item:focus-visible {
-            opacity: 0.72;
-        }
-
-        .news-date {
-            margin: 0 0 4px;
-            font-size: 11px;
-            color: var(--subtext);
-            letter-spacing: 0.06em;
-        }
-
-        .news-title {
-            margin: 0;
-            font-size: 14px;
-            line-height: 1.5;
-            font-weight: 650;
-            color: var(--text);
-            text-decoration: underline;
-            text-decoration-style: dotted;
-            text-decoration-thickness: 2px;
-            text-underline-offset: 4px;
-            text-decoration-color: #ffd0cc;
-        }
-
-        .news-item:hover .news-title {
-            text-decoration-color: var(--accent-deep);
-        }
-
-        .news-title::after {
-            content: " ↗";
-            font-size: 10px;
-            color: #f48f85;
-            margin-left: 4px;
-        }
-
-        .news-text {
-            margin: 4px 0 0;
-            font-size: 12px;
-            color: var(--subtext);
-            line-height: 1.6;
-        }
-
-        .news-empty {
-            margin: 0;
-            font-size: 12px;
-            color: var(--subtext);
-            line-height: 1.6;
-        }
-
-        .news-more-btn {
-            display: block;
-            width: fit-content;
-            margin: 16px auto 0;
-            padding: 10px 18px;
-            border-radius: 999px;
-            /* background: #f8eeea; */
-            border: 1px solid #eb9b96;
-            color: var(--accent-deep);
-            font-size: 13px;
-            font-weight: 500;
-            transition: all 0.2s ease;
-        }
-
-        .news-more-btn:hover {
-            transform: translateY(-1px);
-            border-color: #ff7a00;
-            box-shadow: 0 6px 16px rgba(214, 110, 110, 0.06);
-        }
-
-        .news-image {
-            width: 100%;
-            max-height: 180px;
-            max-width: 320px;
-            object-fit: cover;
-            display: block;
-            margin: 10px 0;
-            border-radius: 12px;
-        }
-
-        /* 最新menuを一番上に */
-        .latest-news {
-            margin-bottom: 26px;
-        }
-
-        .latest-news-item {
-            display: grid;
-            grid-template-columns: 1fr 180px;
-            gap: 16px;
-            align-items: center;
-            padding: 16px;
-            background: #ffffff;
-            border: 1px solid #484848;
-            border-radius: 22px;
-            box-shadow: var(--shadow);
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
-        }
-
-        .latest-news-item:hover,
-        .latest-news-item:focus-visible {
-            transform: translateY(-1px);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
-        }
-
-        .latest-news-label {
-            display: inline-block;
-            margin: 0 0 5px;
-            padding: 2px 7px;
-            border-radius: 999px;
-            background: var(--green-accent);
-            color: #ffffff;
-            font-size: 9px;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-        }
-
-        .latest-news-date {
-            margin: 0;
-            font-size: 10px;
-            color: var(--subtext);
-        }
-
-        .latest-news-title {
-            margin: 3px 0 0;
-            font-size: 14px;
-            font-weight: 650;
-            line-height: 1.5;
-        }
-
-        .latest-news-text {
-            margin: 5px 0 0;
-            font-size: 11px;
-            color: var(--subtext);
-            line-height: 1.6;
-        }
-
-        .latest-news-image {
-            width: 100%;
-            /* aspect-ratio: 4 / 3; */
-            object-fit: cover;
-            border-radius: 14px;
-
-        }
-
-        #pickup-news {
-            display: grid;
-            gap: 0;
-            background: #ffffff;
-            border: 1px solid #484848;
-            border-radius: 22px;
-            box-shadow: var(--shadow);
-            overflow: hidden;
-        }
-
-        #pickup-news .latest-news-item {
-            border: none;
-            border-radius: 0;
-            box-shadow: none;
-            background: transparent;
-        }
-
-        /* 2件目以降に区切り線 */
-        #pickup-news .latest-news-item+.latest-news-item {
-            border-top: 1px solid #e9e9e9;
-        }
-
-        #pickup-news .latest-news-item:hover,
-        #pickup-news .latest-news-item:focus-visible {
-            transform: none;
-            box-shadow: none;
-            background: #fafafa;
-        }
-
-        @media (max-width: 560px) {
-            .latest-news-item {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-
-            .latest-news-image {
-                max-height: 200px;
-            }
-        }
-
-        /* ここまで */
-
-        .line-cta {
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        .line-cta a {
-            display: inline-block;
-            padding: 10px 16px;
-            border-radius: 999px;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            background: #8dccb4;
-            font-size: 13px;
-            color: #ffffff;
-            text-decoration: none;
-            transition: all 0.2s ease;
-            font-weight: 500;
-        }
-
-        .line-cta a:hover {
-            transform: translateY(-1px);
-            border-color: #ff7a00;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-        }
-
-        .sns-links {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            margin-top: 14px;
-        }
-
-        .sns-links img {
-            width: 18px;
-            height: 18px;
-            object-fit: contain;
-            opacity: 0.3;
-            transition: all 0.2s ease;
-        }
-
-        .sns-links a:hover img {
-            opacity: 1;
-            transform: translateY(-2px);
-        }
-
         .wave-line {
             display: flex;
             justify-content: center;
@@ -806,6 +960,7 @@
             }
         }
 
+        /* レスポンシブ設定 */
         @media (min-width: 720px) {
             .contact-actions {
                 grid-template-columns: 1fr 1fr;
@@ -815,29 +970,6 @@
         @media (max-width: 560px) {
             .wrap {
                 width: min(calc(100% - 18px), var(--max));
-            }
-
-            .link-card {
-                grid-template-columns: 64px 1fr auto;
-                gap: 10px;
-                padding: 10px;
-                /* border-radius: 18px; */
-            }
-
-            .thumb {
-                width: 55px;
-            }
-
-            .title {
-                font-size: 14px;
-            }
-
-            .desc {
-                font-size: 10px;
-            }
-
-            .en {
-                font-size: 9px;
             }
 
             .mini-grid {
@@ -855,8 +987,36 @@
                 height: 54px;
             }
 
-            .tag {
-                font-size: 8px;
+        }
+
+        @media (max-width: 560px) {
+            .link-group {
+                padding: 12px;
+            }
+
+            .link-card {
+                padding: 12px 13px;
+                gap: 8px;
+            }
+
+            .news-window {
+                padding: 13px;
+            }
+
+            .news-image {
+                flex-basis: 70px;
+                width: 70px;
+                height: 70px;
+            }
+
+            .news-item {
+                gap: 10px;
+            }
+
+            #pickup-news .latest-news-image {
+                flex-basis: 48px;
+                width: 48px;
+                height: 48px;
             }
         }
     </style>
@@ -868,7 +1028,7 @@
         <main class="wrap">
             <section class="hero">
                 <div class="center-image center-image-1">
-                    <img src="img\cc_pk_mn.png" ?auto=format&fit=crop&w=600&q=80" alt="YOYUUアイコン">
+                    <img src="img\cc_pk_mn.png" alt="YOYUUアイコン">
                 </div>
                 <h1>YOYUU</h1>
                 <p class="subcopy">心に、よゆうを。</p>
@@ -901,274 +1061,183 @@
     <div class="pink-area">
         <main class="wrap">
 
-
-            <!-- <div id="latest-news" class="latest-news">
-                <p class="latest-news-loading">Loading...</p>
-            </div> -->
-
             <div id="pickup-news" class="latest-news">
                 <p class="latest-news-loading">Loading...</p>
             </div>
 
-
-
-
-
-            <section class="section" aria-labelledby="main-links-title">
-                <h2 class="section-title" id="main-links-title">Main Links</h2>
-
-                <div class="link-list">
-
-
-                    <a class="link-card link-card2" href="https://store.line.me/stickershop/author/1752248/ja"
-                        target="_blank" rel="noopener noreferrer" aria-label="LINEスタンプと絵文字一覧">
-                        <div class="thumb">
-                            <img src="img/01.png?auto=format&fit=crop&w=400&q=80" alt="LINE stickers" loading="lazy" />
-                        </div>
-                        <div class="content">
-                            <div class="label-row">
-                                <span class="tag">LINE stickers & Emojis</span>
+            <div class="main-links" aria-label="Main Links">
+                <section class="link-group link-group-line" aria-labelledby="line-collection-title">
+                    <h2 class="link-group-title" id="line-collection-title">LINE COLLECTION</h2>
+                    <div class="link-list">
+                        <a class="link-card" href="https://store.line.me/stickershop/author/1752248/ja" target="_blank"
+                            rel="noopener noreferrer" aria-label="LINEスタンプと絵文字一覧">
+                            <div class="thumb">
+                                <img src="img/01.png?auto=format&fit=crop&w=400&q=80" alt="LINE stickers"
+                                    loading="lazy" />
                             </div>
-                            <p class="title">LINE Stickers & Emojis</p>
-                            <p class="title">｟ スタンプ・絵文字 ｠</p>
-                            <!-- <p class="desc">
-                                <span class="en">All LINE stickers and emojis</span>
-                            </p> -->
-                        </div>
-                        <div class="arrow" aria-hidden="true">↗</div>
-                    </a>
-
-                    <style>
-                        .theme-pickup {
-                            margin: -2px 0 8px;
-                            padding: 0 4px;
-                            overflow: hidden;
-                            /* display: none; */
-                        }
-
-                        .theme-pickup-head {
-                            display: flex;
-                            align-items: baseline;
-                            gap: 8px;
-                            margin: 0 2px 8px;
-                        }
-
-                        .theme-pickup-head p {
-                            margin: 0;
-                            font-size: 11px;
-                            font-weight: 650;
-                            color: var(--accent);
-                        }
-
-                        .theme-pickup-head span {
-                            font-size: 8px;
-                            color: var(--accent);
-                            letter-spacing: 0.08em;
-                            font-weight: 650;
-                        }
-
-                        .theme-scroll {
-                            display: flex;
-                            gap: 10px;
-                            overflow-x: auto;
-                            padding: 0 2px 8px;
-                            scroll-snap-type: x proximity;
-                            -webkit-overflow-scrolling: touch;
-                            scrollbar-width: none;
-                        }
-
-                        .theme-scroll::-webkit-scrollbar {
-                            display: none;
-                        }
-
-                        .theme-item {
-                            flex: 0 0 70px;
-                            min-width: 0;
-                            scroll-snap-align: start;
-                        }
-
-                        .theme-item img {
-                            width: 70px;
-                            height: 70px;
-                            object-fit: cover;
-                            border-radius: 14px;
-                            background: #fff;
-                            border: 1px solid var(--line);
-                            transition: transform 0.18s ease;
-                        }
-
-                        .theme-item:hover img {
-                            transform: translateY(-2px);
-                        }
-
-                        .theme-item p {
-                            margin: 5px 1px 0;
-                            font-size: 9px;
-                            line-height: 1.35;
-                            color: var(--subtext);
-                            white-space: nowrap;
-                            overflow: hidden;
-                            text-overflow: ellipsis;
-
-                        }
-                    </style>
-
-
-                    <a class="link-card link-card2" href="https://store.line.me/themeshop/author/3048079/ja"
-                        target="_blank" rel="noopener noreferrer" aria-label="LINE着せ替え一覧">
-                        <div class="thumb">
-                            <img src="img/store_thumbnail.png?auto=format&fit=crop&w=400&q=80" alt="LINE themes"
-                                loading="lazy" />
-                        </div>
-                        <div class="content">
-                            <div class="label-row">
-                                <span class="tag">LINE Themes</span>
+                            <div class="content">
+                                <div class="label-row">
+                                    <span class="tag">LINE stickers & Emojis</span>
+                                </div>
+                                <p class="title">LINE Stickers & Emojis</p>
+                                <p class="title">｟ スタンプ・絵文字 ｠</p>
                             </div>
-                            <p class="title">LINE Themes 着せ替え</p>
-                            <!-- <p class="desc">
-                                <span class="en">All LINE themes</span>
-                            </p> -->
-                        </div>
-                        <div class="arrow" aria-hidden="true">↗</div>
-                    </a>
+                            <div class="arrow" aria-hidden="true">↗</div>
+                        </a>
 
+                        <a class="link-card" href="https://store.line.me/themeshop/author/3048079/ja" target="_blank"
+                            rel="noopener noreferrer" aria-label="LINE着せ替え一覧">
+                            <div class="thumb">
+                                <img src="img/store_thumbnail.png?auto=format&fit=crop&w=400&q=80" alt="LINE themes"
+                                    loading="lazy" />
+                            </div>
+                            <div class="content">
+                                <div class="label-row">
+                                    <span class="tag">LINE Themes</span>
+                                </div>
+                                <p class="title">LINE Themes 着せ替え</p>
+                            </div>
+                            <div class="arrow" aria-hidden="true">↗</div>
+                        </a>
 
-                    <div class="theme-pickup">
-                        <div class="theme-pickup-head">
-                            <!-- <p>おすすめシリーズ</p> -->
-                            <span>PICK UP SERIES</span>
-                        </div>
+                        <div class="theme-pickup">
+                            <div class="theme-pickup-head">
+                                <span>PICK UP SERIES</span>
+                            </div>
 
-                        <div class="theme-scroll">
+                            <div class="theme-scroll">
 
-                            <a class="theme-item" href="collection.html?series=colorful-dogs" target="_blank"
-                                rel="noopener noreferrer">
-                                <img src="img/line/colorful-dogs/emj-main.png" alt="シリーズ1" loading="lazy">
-                                <p>Colorful Dogs</p>
-                            </a>
+                                <a class="theme-item" href="collection.html?series=colorful-dogs" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <img src="img/line/colorful-dogs/emj-main.png" alt="シリーズ1" loading="lazy">
+                                    <p>Colorful Dogs</p>
+                                </a>
 
-                            <a class="theme-item" href="collection.html?series=colorful-cats" target="_blank"
-                                rel="noopener noreferrer">
-                                <img src="img/line/colorful-cats/emj-main.png" alt="シリーズ2" loading="lazy">
-                                <p>Colorful Cats</p>
-                            </a>
+                                <a class="theme-item" href="collection.html?series=colorful-cats" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <img src="img/line/colorful-cats/emj-main.png" alt="シリーズ2" loading="lazy">
+                                    <p>Colorful Cats</p>
+                                </a>
 
-                            <a class="theme-item" href="collection.html?series=inu-inu" target="_blank"
-                                rel="noopener noreferrer">
-                                <img src="img/line/inu-inu/emj-main.png" alt="シリーズ3" loading="lazy">
-                                <p>いっぬいっぬ</p>
-                            </a>
+                                <a class="theme-item" href="collection.html?series=inu-inu" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <img src="img/line/inu-inu/emj-main.png" alt="シリーズ3" loading="lazy">
+                                    <p>いっぬいっぬ</p>
+                                </a>
 
-                            <a class="theme-item" href="collection.html?series=neko-neko" target="_blank"
-                                rel="noopener noreferrer">
-                                <img src="img/line/neko-neko/emj-main.png" alt="シリーズ4" loading="lazy">
-                                <p>ねっこねっこ</p>
-                            </a>
+                                <a class="theme-item" href="collection.html?series=neko-neko" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <img src="img/line/neko-neko/emj-main.png" alt="シリーズ4" loading="lazy">
+                                    <p>ねっこねっこ</p>
+                                </a>
 
-
-
-
+                            </div>
                         </div>
                     </div>
-
-
-                    <a class="link-card" href="https://yoyuu-official.stores.jp" target="_blank"
-                        rel="noopener noreferrer" aria-label="STORES イラストショップ">
-                        <div class="thumb">
-                            <img src="img/037.png?auto=format&fit=crop&w=400&q=80" alt="STORES" loading="lazy" />
-                        </div>
-                        <div class="content">
-                            <div class="label-row">
-                                <span class="tag">Shop</span>
+                </section>
+                <section class="link-group link-group-shop" aria-labelledby="online-shop-title">
+                    <h2 class="link-group-title" id="online-shop-title">ONLINE SHOP</h2>
+                    <div class="link-list">
+                        <a class="link-card" href="https://yoyuu-official.stores.jp" target="_blank"
+                            rel="noopener noreferrer" aria-label="STORES イラストショップ">
+                            <div class="thumb">
+                                <img src="img/037.png?auto=format&fit=crop&w=400&q=80" alt="STORES" loading="lazy" />
                             </div>
-                            <p class="title">STORES イラストショップ</p>
-                            <p class="desc">
-                                コンビニでも印刷できるイラストや待ち受けイラストを販売
-                            </p>
-                        </div>
-                        <div class="arrow" aria-hidden="true">↗</div>
-                    </a>
-
-                    <a class="link-card" href="https://yoyuu-official.stores.jp/categories/6ae8578985ebadb601cf8f68"
-                        target="_blank" rel="noopener noreferrer" aria-label="GOODS">
-                        <div class="thumb">
-                            <img src=img/catstar.png?auto=format&fit=crop&w=400&q=80" alt="GOODS" loading="lazy" />
-                        </div>
-                        <div class="content">
-                            <div class="label-row">
-                                <span class="tag">Shop</span><span class="tag">Goods</span>
+                            <div class="content">
+                                <div class="label-row">
+                                    <span class="tag">Shop</span>
+                                </div>
+                                <p class="title">STORES イラストショップ</p>
+                                <p class="desc">
+                                    コンビニでも印刷できるイラストや待ち受け
+                                </p>
                             </div>
-                            <p class="title">STORES 〈不定期〉グッズ販売</p>
-                            <p class="desc">
-                                不定期でグッズのオンラインショップを開催しております。
-                                開催日程はInstagramにてお知らせ。
-                                再入荷リクエストも今後の販売の参考にさせていただきます！
-                            </p>
-                        </div>
-                        <div class="arrow" aria-hidden="true">↗</div>
-                    </a>
+                            <div class="arrow" aria-hidden="true">↗</div>
+                        </a>
 
-                    <a class="link-card" href="https://yoyuu-official.stores.jp/?category_id=69742d29c49f18a5f41cb74d"
-                        target="_blank" rel="noopener noreferrer" aria-label="ORDER">
-                        <div class="thumb">
-                            <img src="img/016.png?auto=format&fit=crop&w=400&q=80" alt="ORDER" loading="lazy" />
-                        </div>
-                        <div class="content">
-                            <div class="label-row">
-                                <span class="tag">Shop</span><span class="tag">Order</span>
+                        <a class="link-card" href="https://yoyuu-official.stores.jp/categories/6ae8578985ebadb601cf8f68"
+                            target="_blank" rel="noopener noreferrer" aria-label="GOODS">
+                            <div class="thumb">
+                                <img src="img/catstar.png?auto=format&fit=crop&w=400&q=80" alt="GOODS" loading="lazy" />
                             </div>
-                            <p class="title">STORES オーダーメニュー</p>
-                            <p class="desc">
-                                オーダーの一例です。下記リンクの公式LINEまたはInstagramのDMからご相談ください。
-                            </p>
-                        </div>
-                        <div class="arrow" aria-hidden="true">↗</div>
-                    </a>
+                            <div class="content">
+                                <div class="label-row">
+                                    <span class="tag">Shop</span><span class="tag">Goods</span>
+                                </div>
+                                <p class="title">STORES グッズ販売〈不定期〉</p>
+                                <p class="desc">
+                                    開催日程はInstagramにてお知らせ
 
-                    <div class="line-cta">
-                        <a href="https://line.me/R/ti/p/@316pwugp" target="_blank" rel="noopener noreferrer">
-                            〉〉　公式LINEからご相談
+                                </p>
+                            </div>
+                            <div class="arrow" aria-hidden="true">↗</div>
+                        </a>
+
+                        <a class="link-card"
+                            href="https://yoyuu-official.stores.jp/?category_id=69742d29c49f18a5f41cb74d"
+                            target="_blank" rel="noopener noreferrer" aria-label="ORDER">
+                            <div class="thumb">
+                                <img src="img/016.png?auto=format&fit=crop&w=400&q=80" alt="ORDER" loading="lazy" />
+                            </div>
+                            <div class="content">
+                                <div class="label-row">
+                                    <span class="tag">Shop</span><span class="tag">Order</span>
+                                </div>
+                                <p class="title">STORES オーダーメニュー</p>
+                                <p class="desc">
+                                    オーダーの一例 ✧˖° 公式LINEまたはInstagramのDMからご相談ください
+                                </p>
+                            </div>
+                            <div class="arrow" aria-hidden="true">↗</div>
+                        </a>
+
+                        <div class="line-cta">
+                            <a href="https://line.me/R/ti/p/@316pwugp" target="_blank" rel="noopener noreferrer">
+                                〉〉　公式LINEからご相談
+                            </a>
+                        </div>
+                    </div>
+                </section>
+                <section class="link-group link-group-other" aria-labelledby="others-title">
+                    <h2 class="link-group-title" id="others-title">OTHERS</h2>
+                    <div class="link-list">
+                        <a class="link-card" href="https://yoyuu.shop.suzuri.jp/" target="_blank"
+                            rel="noopener noreferrer" aria-label="SUZURI">
+                            <div class="thumb">
+                                <img src="img/028.png?auto=format&fit=crop&w=400&q=80" alt="SUZURI" loading="lazy" />
+                            </div>
+                            <div class="content">
+                                <div class="label-row">
+                                    <span class="tag">Goods</span>
+                                </div>
+                                <p class="title">SUZURI グッズ</p>
+                                <p class="desc">
+                                    <span class="en">Shop goods and printed items</span>
+                                </p>
+                            </div>
+                            <div class="arrow" aria-hidden="true">↗</div>
+                        </a>
+
+                        <a class="link-card" href="https://amzn.to/4vEhmWr" target="_blank" rel="noopener noreferrer"
+                            aria-label="Amazon">
+                            <div class="thumb">
+                                <img src="img/036.png?auto=format&fit=crop&w=400&q=80" alt="Amazon" loading="lazy" />
+                            </div>
+                            <div class="content">
+                                <div class="label-row">
+                                    <span class="tag">Goods</span>
+                                </div>
+                                <p class="title">愛用画材まとめ｜Art Supplies I Use</p>
+                                <p class="desc">
+                                    普段のイラスト制作に使用しているお気に入りの画材たち
+                                    Amazon Storefront / Affiliate links
+                                </p>
+                            </div>
+                            <div class="arrow" aria-hidden="true">↗</div>
                         </a>
                     </div>
-
-
-                    <a class="link-card" href="https://yoyuu.shop.suzuri.jp/" target="_blank" rel="noopener noreferrer"
-                        aria-label="SUZURI">
-                        <div class="thumb">
-                            <img src="img/028.png?auto=format&fit=crop&w=400&q=80" alt="SUZURI" loading="lazy" />
-                        </div>
-                        <div class="content">
-                            <div class="label-row">
-                                <span class="tag">Goods</span>
-                            </div>
-                            <p class="title">SUZURI グッズ</p>
-                            <p class="desc">
-                                <span class="en">Shop goods and printed items.</span>
-                            </p>
-                        </div>
-                        <div class="arrow" aria-hidden="true">↗</div>
-                    </a>
-
-                    <a class="link-card" href="https://amzn.to/4vEhmWr" target="_blank" rel="noopener noreferrer"
-                        aria-label="Amazon">
-                        <div class="thumb">
-                            <img src="img/036.png?auto=format&fit=crop&w=400&q=80" alt="Amazon" loading="lazy" />
-                        </div>
-                        <div class="content">
-                            <div class="label-row">
-                                <span class="tag">Goods</span>
-                            </div>
-                            <p class="title">使用している画材まとめ<br>Art Supplies I Use (Amazon)</p>
-                            <p class="desc">
-                                <span class="en">アナログ作品の制作に実際に使用している画材をまとめています。
-                                    ※当ページはAmazonアソシエイトリンクを使用しています。
-                                    This page contains affiliate links.</span>
-                            </p>
-                        </div>
-                        <div class="arrow" aria-hidden="true">↗</div>
-                    </a>
-                </div>
-            </section>
+                </section>
+            </div>
 
             <section class="news-window" aria-labelledby="news-window-title">
                 <div class="news-window-head">
@@ -1176,11 +1245,11 @@
                     <a href="news.html" target="_blank" rel="noopener noreferrer">All news ↗</a>
                 </div>
 
-                <div id="news-list" class="news-list">
+                <div id="news-list" class="news-list" tabindex="0" role="region" aria-label="ニュース一覧 / News list">
                     <p class="news-empty">Loading updates...</p>
                 </div>
                 <a href="news.html" class="news-more-btn">
-                    View More News →
+                    View All News →
                 </a>
             </section>
         </main>
@@ -1202,20 +1271,6 @@
                         <p class="mini-title">Instagram</p>
                         <p class="mini-desc">作品や最新投稿・リール動画</p>
                     </a>
-                    <style>
-                        .new-label {
-                            display: inline-block;
-                            margin-left: 5px;
-                            padding: 1px 6px;
-                            border-radius: 999px;
-                            background: var(--green-accent);
-                            color: #ffffff;
-                            font-size: 8px;
-                            font-weight: 600;
-                            letter-spacing: 0.08em;
-                            vertical-align: 1px;
-                        }
-                    </style>
                     <a class="mini-card" href="https://x.com/yoyuu_art" target="_blank" rel="noopener noreferrer"
                         aria-label="X">
                         <div class="mini-label">SNS <span class="new-label">NEW</span></div>
@@ -1371,10 +1426,8 @@
         function renderNewsItems(items) {
             return items.map(item => {
                 const date = escapeHtml(item.date || "");
-                const title = escapeHtml(item.title || "");
-                const text = escapeHtml(item.text || "");
+                const title = escapeHtml(item.title || item.text || "お知らせ / News");
                 const url = (item.url || "").trim();
-
                 const rawImage = (item.image || "").trim();
 
                 const image = rawImage
@@ -1384,29 +1437,19 @@
                     : "";
 
                 const imageHtml = image
-                    ? `<img class="news-image" src="${escapeHtml(image)}" alt="${title}" loading="lazy">`
+                    ? `<img class="news-image" src="${escapeHtml(image)}" alt="" loading="lazy">`
                     : "";
 
-                const content = `
-            <p class="news-date">${date}</p>
-            <p class="news-title">${title}</p>
-            <p class="news-text">${text}</p>
-            ${imageHtml}
-        `;
-
-                if (url) {
-                    return `
-                <a class="news-item" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
-                    ${content}
-                </a>
-            `;
-                }
-
                 return `
-            <div class="news-item">
-                ${content}
-            </div>
-        `;
+                    <a class="news-item" href="${escapeHtml(url || "news.html")}" ${url ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+                        ${imageHtml}
+                        <div class="news-content">
+                            ${date ? `<p class="news-date">${date}</p>` : ""}
+                            <p class="news-title">${title}</p>
+                        </div>
+                        <span class="news-arrow" aria-hidden="true">${url ? "↗" : "→"}</span>
+                    </a>
+                `;
             }).join("");
         }
 
@@ -1416,17 +1459,14 @@
                 const items = csvToObjects(csvText);
                 const newsList = document.getElementById("news-list");
 
-
                 const pickupNews = document.getElementById("pickup-news");
-
-
 
                 const pickupItems = items.filter(item =>
                     (item.pickup || "").trim() === "○"
                 );
 
                 if (pickupItems.length) {
-                    pickupNews.innerHTML = pickupItems.map((pickupItem, index) => {
+                    pickupNews.innerHTML = '<p class="latest-news-label">PICK UP</p>' + pickupItems.map(pickupItem => {
                         const date = escapeHtml(pickupItem.date || "");
                         const title = escapeHtml(pickupItem.title || "");
                         const text = escapeHtml(pickupItem.text || "");
@@ -1446,7 +1486,6 @@
 
                         const pickupContent = `
             <div class="latest-news-content">
-              ${index === 0 ? `<p class="latest-news-label">PICK UP</p>` : ""}
                 <p class="latest-news-date">${date}</p>
                 <p class="latest-news-title">${title}</p>
                 ${text ? `<p class="latest-news-text">${text}</p>` : ""}
@@ -1471,15 +1510,12 @@
             </div>
         `;
                     }).join("");
+                } else {
+                    pickupNews.hidden = true;
                 }
 
-
-
                 const visibleItems = items
-                    .filter(item => item.date || item.title || item.text || item.url || item.image)
-                // .slice(0, 10);
-
-
+                    .filter(item => item.date || item.title || item.text || item.url || item.image);
 
                 if (!visibleItems.length) {
                     newsList.innerHTML = `<p class="news-empty">Latest updates coming soon</p>`;
@@ -1489,6 +1525,7 @@
                 newsList.innerHTML = renderNewsItems(visibleItems);
             })
             .catch(() => {
+                document.getElementById("pickup-news").hidden = true;
                 const newsList = document.getElementById("news-list");
                 newsList.innerHTML = `<p class="news-empty">Latest updates coming soon</p>`;
             });
