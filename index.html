@@ -37,9 +37,13 @@
 
             /* ▼ 星：none にすると非表示 */
             --background-sparkles: block;
-            --sparkle-color: #cea100;
+            --sparkle-color: #cea100; /* ゴールド */
+            --sparkle-pink: #e45f96;
+            --sparkle-blue: #478cd6;
+            --sparkle-green: #52b58b;
+            --sparkle-purple: #a17bc9;
             --sparkle-opacity: 0.55;
-            --sparkle-size-scale: 0.50;
+            --sparkle-size-scale: 0.65;
             --heart-color: #50d554;
             --heart-size-scale: 0.5;
             --cat-color: #cea100;
@@ -1110,13 +1114,30 @@
             top: -30px;
             width: calc(var(--size, 15px) * var(--sparkle-size-scale));
             height: calc(var(--size, 15px) * var(--sparkle-size-scale));
-            background: var(--sparkle-color);
+            background: var(--sparkle-particle-color, var(--sparkle-color));
             clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%,
                     50% 100%, 36% 64%, 0% 50%, 36% 36%);
             pointer-events: none;
             opacity: 0;
             animation: sparkleFall calc(var(--sparkle-fall-duration) * var(--speed, 1)) linear infinite;
             animation-delay: var(--delay);
+        }
+
+        /* 星ごとに色を振り分ける。ハート・ねっこは専用色のまま */
+        .falling-sparkle:nth-child(5n + 2) {
+            --sparkle-particle-color: var(--sparkle-pink);
+        }
+
+        .falling-sparkle:nth-child(5n + 3) {
+            --sparkle-particle-color: var(--sparkle-blue);
+        }
+
+        .falling-sparkle:nth-child(5n + 4) {
+            --sparkle-particle-color: var(--sparkle-green);
+        }
+
+        .falling-sparkle:nth-child(5n + 5) {
+            --sparkle-particle-color: var(--sparkle-purple);
         }
 
         /* 32個のうち1個だけ、文字に依存しないハートの形 */
