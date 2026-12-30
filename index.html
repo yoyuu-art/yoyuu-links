@@ -25,7 +25,12 @@
             --hero-bg: #ffffff;
             --hero-text: #111111;
             --hero-subtext: #666666;
-            --hero-icon-filter: none;
+            --hero-icon-color: #b3b3b3;
+            /* SNSアイコンの通常色 */
+            --hero-icon-hover-color: #8e406b;
+            /* SNSアイコンのホバー色 */
+            --hero-icon-opacity: 1;
+            /* SNSアイコンの濃さ：0〜1 */
             --outer-heading: #5f2c2c;
             --outer-footer: #888888;
             --outer-wave: #5f2c2c;
@@ -54,7 +59,7 @@
             --radius-xl: 24px;
             --radius-lg: 18px;
             --radius-md: 14px;
-            --max: 760px;
+            --max: 650px;
             /* ▼ PICK UP */
             --pickup-cream: #ffffff;
             --pickup-green: #36535c;
@@ -62,13 +67,13 @@
             /* ホバー時の背景色 */
 
             /* ▼ LINE COLLECTION */
-            --line-block-bg: #cedfcc;
+            --line-block-bg: #ecfff5;
             --line-heading: #457547;
-            --line-button-bg: #84a3b7;
+            --line-button-bg: #8e406b;
             --line-button-text: #ffffff;
             --line-button-desc: #e5c8d5;
-            --line-button-border: #84a3b7;
-            --line-button-hover: #d0b8c0;
+            --line-button-border: #8e406b;
+            --line-button-hover: #d590a7;
 
             /* ▼ ONLINE SHOP */
             --shop-block-bg: #e8d9e0;
@@ -82,21 +87,22 @@
             /* ▼ OTHERS */
             --other-block-bg: #a5c6d5;
             --other-heading: #304c5a;
-            --other-button-bg: #f7f5ef;
-            --other-button-text: #304c5a;
-            --other-button-desc: #48606b;
-            --other-button-border: #f7f5ef;
-            --other-button-hover: #bcd1d0;
+            --other-button-bg: #6099be;
+            --other-button-text: #ffffff;
+            --other-button-desc: #ffffff;
+            --other-button-border: #84a3b7;
+            --other-button-hover: #84e0dc;
 
             /* ▼ ボタン共通（角丸・間隔） */
-            --block-radius: 12px;
+            --block-radius: 0px;
             --button-radius: 9px;
             --button-gap: 8px;
 
             /* ▼ 公式LINE相談ボタン */
-            --line-consult-bg: #9db398;
+            --line-consult-bg: #80937c;
             --line-consult-text: #ffffff;
-            --line-consult-border: #9db398;
+            --line-consult-border: #80937c;
+            --line-consult-bg-hover: #a4c49d;
 
             /* ▼ NEWS */
             --news-bg: #f7f5ef;
@@ -104,7 +110,7 @@
             --news-title-color: #333333;
             --news-date-color: #666666;
             --news-border: #ded8d0;
-            --news-hover-bg: #ffffff;
+            --news-hover-bg: #f0ff6b;
             --news-scroll-thumb: #b7a8a6;
             --news-max-height: 350px;
             /* PC・スマホ共通のスクロール窓の高さ */
@@ -237,12 +243,14 @@
             width: 18px;
             height: 18px;
             object-fit: contain;
-            opacity: 0.3;
-            filter: var(--hero-icon-filter);
-            transition: all 0.2s ease;
+            opacity: var(--hero-icon-opacity);
+            filter: url("#hero-sns-normal-filter");
+            transition: opacity 0.2s ease, transform 0.2s ease;
         }
 
-        .sns-links a:hover img {
+        .sns-links a:hover img,
+        .sns-links a:focus-visible img {
+            filter: url("#hero-sns-color-filter");
             opacity: 1;
             transform: translateY(-2px);
         }
@@ -360,7 +368,7 @@
         /* MAIN LINKS — LINE / ONLINE SHOP / OTHERS */
         .main-links {
             display: grid;
-            gap: 16px;
+            gap: 0px;
         }
 
         .link-group-line {
@@ -510,6 +518,7 @@
         .line-cta a:hover {
             transform: translateY(-1px);
             border-color: var(--line-consult-text);
+            background: var(--line-consult-bg-hover);
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
         }
 
@@ -1229,6 +1238,21 @@
 </head>
 
 <body>
+
+    <!-- SNSアイコンの形は元のSVG画像を使い、色だけ変更する -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false"
+        style="position:absolute; pointer-events:none;">
+        <defs>
+            <filter id="hero-sns-normal-filter" color-interpolation-filters="sRGB">
+                <feFlood style="flood-color:var(--hero-icon-color);" result="snsNormalColor" />
+                <feComposite in="snsNormalColor" in2="SourceAlpha" operator="in" />
+            </filter>
+            <filter id="hero-sns-color-filter" color-interpolation-filters="sRGB">
+                <feFlood style="flood-color:var(--hero-icon-hover-color);" result="snsColor" />
+                <feComposite in="snsColor" in2="SourceAlpha" operator="in" />
+            </filter>
+        </defs>
+    </svg>
 
     <div class="background-sparkles" aria-hidden="true">
         <span class="falling-sparkle"
