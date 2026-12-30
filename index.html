@@ -60,6 +60,12 @@
             --radius-lg: 18px;
             --radius-md: 14px;
             --max: 650px;
+
+            /* ▼ ブロックの登場アニメーション */
+            --block-reveal-duration: 0.4s; /* 0s で停止 */
+            --block-reveal-distance: 10px;
+            --block-reveal-opacity: 0.72;
+
             /* ▼ PICK UP */
             --pickup-cream: #ffffff;
             --pickup-green: #36535c;
@@ -1249,6 +1255,32 @@
                 transition: none;
             }
         }
+        /* スクロール時の登場演出：表示を待たせない */
+        .block-reveal-once {
+            animation: yoyuuBlockReveal var(--block-reveal-duration) ease-out;
+        }
+
+        @keyframes yoyuuBlockReveal {
+            from {
+                opacity: var(--block-reveal-opacity);
+                transform: translateY(var(--block-reveal-distance));
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .block-reveal-once:focus-within {
+            animation: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .block-reveal-once {
+                animation: none;
+            }
+        }
     </style>
 </head>
 
@@ -1842,6 +1874,32 @@
                 const newsList = document.getElementById("news-list");
                 newsList.innerHTML = `<p class="news-empty">Latest updates coming soon</p>`;
             });
+    </script>
+
+    <!-- ブロックが画面に近づいたら一度だけ動かす。非対応端末でも常に表示 -->
+    <script>
+        (() => {
+            if (!("IntersectionObserver" in window)) return;
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+            const blocks = document.querySelectorAll(
+                "#pickup-news, .link-group, .news-window, " +
+                "section[aria-labelledby='social-title'], .contact-box"
+            );
+
+            const observer = new IntersectionObserver((entries, io) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add("block-reveal-once");
+                    io.unobserve(entry.target);
+                });
+            }, {
+                rootMargin: "0px 0px 36px 0px",
+                threshold: 0
+            });
+
+            blocks.forEach(block => observer.observe(block));
+        })();
     </script>
 
     <script defer src='https://static.cloudflareinsights.com/beacon.min.js'
