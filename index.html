@@ -558,11 +558,26 @@
             padding: 0 2px 8px;
             scroll-snap-type: x proximity;
             -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
+            scrollbar-width: thin;
+            scrollbar-color: var(--group-heading) transparent;
         }
 
         .theme-scroll::-webkit-scrollbar {
-            display: none;
+            height: 5px;
+        }
+
+        .theme-scroll::-webkit-scrollbar-thumb {
+            background: var(--group-heading);
+            border-radius: 999px;
+        }
+
+        .theme-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .theme-scroll:focus-visible {
+            outline: 2px solid var(--group-heading);
+            outline-offset: -2px;
         }
 
         .theme-item {
@@ -1402,7 +1417,7 @@
                                 <span>PICK UP SERIES</span>
                             </div>
 
-                            <div class="theme-scroll">
+                            <div class="theme-scroll" tabindex="0" role="region" aria-label="PICK UP SERIES 横スクロール">
 
                                 <a class="theme-item" href="collection.html?series=colorful-dogs" target="_blank"
                                     rel="noopener noreferrer">
