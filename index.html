@@ -36,19 +36,24 @@
             --outer-wave: #5f2c2c;
 
             /* ▼ 星：none にすると非表示 */
-            --background-sparkles: block;
+            --background-sparkles: none; /* block で従来の降る星を復活 */
             --sparkle-color: #cea100; /* ゴールド */
             --sparkle-pink: #e45f96;
             --sparkle-blue: #478cd6;
             --sparkle-green: #52b58b;
             --sparkle-purple: #a17bc9;
             --sparkle-opacity: 0.55;
-            --sparkle-size-scale: 0.65;
+            --sparkle-size-scale: 0.50;
             --heart-color: #50d554;
             --heart-size-scale: 0.5;
             --cat-color: #cea100;
             --cat-size-scale: 0.55;
             --sparkle-fall-duration: 20s;
+
+            /* ▼ イラストを触ったときのキラキラ */
+            --cat-burst-size: 8px;
+            --cat-burst-distance: 85px;
+            --cat-burst-duration: 0.9s;
             --arrow-star-size: 14px;
 
             --card: #ffffff;
@@ -84,7 +89,7 @@
             --line-button-text: #ffffff;
             --line-button-desc: #e5c8d5;
             --line-button-border: #8e406b;
-            --line-button-hover: #90c3d5;
+            --line-button-hover: #a5c8d4;
 
             /* ▼ ONLINE SHOP */
             --shop-block-bg: #f1f1f1;
@@ -102,10 +107,12 @@
             --other-button-text: #ffffff;
             --other-button-desc: #ffffff;
             --other-button-border: #84a3b7;
-            --other-button-hover: #84e0dc;
+            --other-button-hover: #e9c0c3;
 
             /* ▼ ボタン共通（角丸・間隔） */
             --block-radius: 10px;
+            --block-border-color: #ffffff; /* メインリンクのブロック枠 */
+            --block-border-width: 1px;
             --button-radius: 9px;
             --button-gap: 8px;
 
@@ -416,6 +423,7 @@
             min-width: 0;
             padding: 14px;
             border-radius: var(--block-radius);
+            border: var(--block-border-width) solid var(--block-border-color);
             background: var(--group-bg);
         }
 
@@ -1303,6 +1311,81 @@
                 animation: none;
             }
         }
+        /* イラストの隠し演出：通常時の見た目・余白を維持 */
+        .sparkle-trigger {
+            position: relative;
+            display: block;
+            padding: 0;
+            margin: 0;
+            border: 0;
+            background: transparent;
+            flex: 0 0 auto;
+            max-width: 100%;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .sparkle-trigger:focus-visible {
+            outline: 2px dotted var(--hero-icon-hover-color);
+            outline-offset: 6px;
+            border-radius: 12px;
+        }
+
+        .sparkle-trigger.is-sparkling {
+            z-index: 3;
+            animation: catSparkleBounce 0.38s ease-out;
+        }
+
+        @keyframes catSparkleBounce {
+            0%, 100% { transform: translateY(0); }
+            45% { transform: translateY(-5px); }
+        }
+
+        .cat-sparkle-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        .cat-sparkle-particle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: calc(var(--cat-burst-size) * var(--burst-scale));
+            height: calc(var(--cat-burst-size) * var(--burst-scale));
+            background: var(--burst-color);
+            clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%,
+                    50% 100%, 36% 64%, 0% 50%, 36% 36%);
+            pointer-events: none;
+            animation: catSparkleOut var(--cat-burst-duration) ease-out both;
+        }
+
+        @keyframes catSparkleOut {
+            0% {
+                opacity: 0;
+                transform: translate3d(calc(-50% + var(--burst-from-x)), calc(-50% + var(--burst-from-y)), 0) scale(0.55);
+            }
+            22% {
+                opacity: 1;
+            }
+            65% {
+                opacity: 0.85;
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(calc(-50% + var(--burst-to-x)), calc(-50% + var(--burst-to-y)), 0) scale(0.65) rotate(35deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sparkle-trigger.is-sparkling,
+            .cat-sparkle-particle {
+                animation: none;
+            }
+            .cat-sparkle-layer { display: none; }
+        }
     </style>
 </head>
 
@@ -1394,7 +1477,9 @@
         <main class="wrap">
             <section class="hero">
                 <div class="center-image center-image-1">
-                    <img src="img\cc_pk_mn.png" alt="YOYUUアイコン">
+                    <button type="button" class="sparkle-trigger" aria-label="YOYUUアイコン：星を出す / Sparkles">
+                        <img src="img\cc_pk_mn.png" alt="YOYUUアイコン">
+                    </button>
                 </div>
                 <h1>YOYUU</h1>
                 <p class="subcopy">心に、よゆうを。</p>
@@ -1623,7 +1708,9 @@
 
     <div class="yellow-area">
         <div class="center-image center-image-1">
-            <img src="img/28.png" alt="ゴロゴロ猫">
+            <button type="button" class="sparkle-trigger" aria-label="ゴロゴロ猫：星を出す / Sparkles">
+                <img src="img/28.png" alt="ゴロゴロ猫">
+            </button>
         </div>
 
         <main class="wrap">
@@ -1921,6 +2008,66 @@
             });
 
             blocks.forEach(block => observer.observe(block));
+        })();
+    </script>
+
+    <!-- PCはホバー、スマホはタップ。星は演出終了後に削除 -->
+    <script>
+        (() => {
+            const colors = [
+                "var(--sparkle-color)", "var(--sparkle-pink)",
+                "var(--sparkle-blue)", "var(--sparkle-green)", "var(--sparkle-purple)"
+            ];
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+            document.querySelectorAll(".sparkle-trigger").forEach(button => {
+                let active = false;
+
+                function burst() {
+                    if (active || reducedMotion.matches) return;
+                    active = true;
+                    const layer = document.createElement("span");
+                    layer.className = "cat-sparkle-layer";
+                    layer.setAttribute("aria-hidden", "true");
+
+                    for (let i = 0; i < 8; i++) {
+                        const angle = i * Math.PI / 4 + Math.random() * 0.25;
+                        const distance = 0.8 + Math.random() * 0.22;
+                        const x = Math.cos(angle) * distance;
+                        const y = Math.sin(angle) * distance;
+                        const particle = document.createElement("span");
+                        particle.className = "cat-sparkle-particle";
+                        particle.style.setProperty("--burst-color", colors[i % colors.length]);
+                        particle.style.setProperty("--burst-scale", (0.75 + Math.random() * 0.4).toFixed(2));
+                        particle.style.setProperty("--burst-from-x", (x * 29).toFixed(1) + "px");
+                        particle.style.setProperty("--burst-from-y", (y * 29).toFixed(1) + "px");
+                        particle.style.setProperty("--burst-to-x", "calc(var(--cat-burst-distance) * " + x.toFixed(3) + ")");
+                        particle.style.setProperty("--burst-to-y", "calc(var(--cat-burst-distance) * " + y.toFixed(3) + ")");
+                        layer.appendChild(particle);
+                    }
+
+                    button.appendChild(layer);
+                    button.classList.add("is-sparkling");
+
+                    let timer;
+                    const cleanup = () => {
+                        if (!active) return;
+                        active = false;
+                        clearTimeout(timer);
+                        layer.remove();
+                        button.classList.remove("is-sparkling");
+                    };
+                    layer.addEventListener("animationend", cleanup, { once: true });
+                    const duration = getComputedStyle(layer.firstElementChild).animationDuration;
+                    const milliseconds = parseFloat(duration) * (duration.endsWith("ms") ? 1 : 1000);
+                    timer = setTimeout(cleanup, (Number.isFinite(milliseconds) ? milliseconds : 900) + 150);
+                }
+
+                button.addEventListener("pointerenter", event => {
+                    if (event.pointerType === "mouse") burst();
+                });
+                button.addEventListener("click", burst);
+            });
         })();
     </script>
 
